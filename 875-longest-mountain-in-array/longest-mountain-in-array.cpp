@@ -2,27 +2,26 @@ class Solution {
 public:
     int longestMountain(vector<int>& arr) {
         int n = arr.size();
+
+        int up = 0, down = 0;
         int ans = 0;
 
-        for (int i = 1; i < n - 1; i++) {
+        for (int i = 1; i < n; i++) {
 
-            // Find a peak
-            if (arr[i] > arr[i - 1] && arr[i] > arr[i + 1]) {
+            // Reset when a new mountain can begin
+            if ((down && arr[i] > arr[i - 1]) || arr[i] == arr[i - 1]) {
+                up = 0;
+                down = 0;
+            }
 
-                int left = i;
-                int right = i;
+            if (arr[i] > arr[i - 1]) {
+                up++;
+            } else if (arr[i] < arr[i - 1]) {
+                down++;
+            }
 
-                // Expand towards left
-                while (left > 0 && arr[left] > arr[left - 1]) {
-                    left--;
-                }
-
-                // Expand towards right
-                while (right < n - 1 && arr[right] > arr[right + 1]) {
-                    right++;
-                }
-
-                ans = max(ans, right - left + 1);
+            if (up > 0 && down > 0) {
+                ans = max(ans, up + down + 1);
             }
         }
 
