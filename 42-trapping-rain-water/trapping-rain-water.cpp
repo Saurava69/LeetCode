@@ -1,33 +1,43 @@
+
 class Solution {
 public:
-    void calcNGR(int n,vector<int>&height,  vector<int>&ngr){
-        ngr[n-1]=height[n-1];
-        for(int i=n-2;i>=0;i--){
-            ngr[i]= max(ngr[i+1],height[i]);
-        }
-    }
-    void calcNGL(int n,vector<int>&height,  vector<int>&ngl){
-        ngl[0] = height[0];
-        for(int i=1;i<n;i++){
-            ngl[i] = max(ngl[i-1],height[i]);
-        }
-    }
-
     int trap(vector<int>& height) {
-        int n= height.size();
-        vector<int>ngr(n);
-        vector<int>ngl(n);
-        
-        calcNGR(n,height,ngr);
-        calcNGL(n,height,ngl);
-        int ans = 0;
-        for(int i=0;i<n;i++){
-            int Min = min(ngr[i],ngl[i]);
-            if(height[i]>=Min) continue;
-            else{
-                ans+=(Min-height[i]);
+        int n = height.size();
+
+        int left = 0;
+        int right = n - 1;
+
+        int leftMax = 0;
+        int rightMax = 0;
+
+        int totalWater = 0;
+
+        while (left < right) {
+
+            if (height[left] < height[right]) {
+
+                if (height[left] >= leftMax) {
+                    leftMax = height[left];
+                } 
+                else {
+                    totalWater += leftMax - height[left];
+                }
+
+                left++;
+            } 
+            else {
+
+                if (height[right] >= rightMax) {
+                    rightMax = height[right];
+                } 
+                else {
+                    totalWater += rightMax - height[right];
+                }
+
+                right--;
             }
         }
-        return ans;
+
+        return totalWater;
     }
 };
